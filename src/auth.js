@@ -1,23 +1,6 @@
-let currentUser = null;
+import { getUsers } from './database.js';
 
-const defaultUsers = [
-  {
-    id: 1,
-    email: 'admin@admin.com',
-    password: 'admin',
-    name: 'Admin User',
-    role: 'admin',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=admin'
-  },
-  {
-    id: 2,
-    email: 'user@user.com',
-    password: 'user',
-    name: 'Regular User',
-    role: 'user',
-    avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=user'
-  }
-];
+let currentUser = null;
 
 export function initializeAuth() {
   // Check for stored session
@@ -28,7 +11,8 @@ export function initializeAuth() {
 }
 
 export function login(email, password) {
-  const user = defaultUsers.find(u => u.email === email && u.password === password);
+  const users = getUsers();
+  const user = users.find(u => u.email === email && u.password === password);
   
   if (user) {
     currentUser = { ...user };

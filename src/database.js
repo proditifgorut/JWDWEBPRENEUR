@@ -4,6 +4,12 @@ import { faker } from '@faker-js/faker';
 const DB_PREFIX = 'futuredev_';
 
 export async function initializeDatabase() {
+  // Initialize users if not exists
+  if (!localStorage.getItem(`${DB_PREFIX}users`)) {
+    const users = generateMockUsers();
+    saveToStorage('users', users);
+  }
+  
   // Initialize products if not exists
   if (!localStorage.getItem(`${DB_PREFIX}products`)) {
     const products = generateMockProducts(50);
@@ -36,6 +42,11 @@ function saveToStorage(key, data) {
 function getFromStorage(key) {
   const data = localStorage.getItem(`${DB_PREFIX}${key}`);
   return data ? JSON.parse(data) : [];
+}
+
+// User operations
+export function getUsers() {
+  return getFromStorage('users');
 }
 
 // Product CRUD operations
@@ -125,6 +136,42 @@ export function addStudent(student) {
 }
 
 // Mock data generators
+function generateMockUsers() {
+  const users = [
+    {
+      id: 1,
+      email: 'admin@admin.com',
+      password: 'admin',
+      name: 'Admin User',
+      role: 'admin',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=admin'
+    },
+    {
+      id: 2,
+      email: 'user@user.com',
+      password: 'user',
+      name: 'Regular User',
+      role: 'user',
+      avatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=user'
+    }
+  ];
+
+  for (let i = 3; i <= 10; i++) {
+    const firstName = faker.person.firstName();
+    const lastName = faker.person.lastName();
+    users.push({
+      id: i,
+      email: faker.internet.email({ firstName, lastName }).toLowerCase(),
+      password: 'password', // Simple password for demo purposes
+      name: `${firstName} ${lastName}`,
+      role: 'user',
+      avatar: `https://api.dicebear.com/7.x/avataaars/svg?seed=${firstName}`
+    });
+  }
+  return users;
+}
+
+
 function generateMockProducts(count) {
   const categories = ['Electronics', 'Books', 'Courses', 'Software', 'Hardware'];
   

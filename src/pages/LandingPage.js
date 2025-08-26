@@ -66,6 +66,30 @@ export class LandingPage {
           </div>
         </section>
 
+        <!-- New Pricing Section -->
+        <section id="pricing" class="container py-20">
+          <div class="text-center mb-12">
+            <h2 class="text-3xl font-bold">Paket Pelatihan Premium</h2>
+            <p class="text-secondary max-w-2xl mx-auto">Pilih jalur yang paling sesuai dengan tujuan karier Anda. Investasi untuk masa depan Anda dimulai di sini.</p>
+          </div>
+          ${this.renderPricingPackages()}
+        </section>
+        
+        <!-- WhatsApp Consultation Section -->
+        <section class="container text-center py-12">
+          <div class="card bg-secondary/50 border border-primary/50 p-8">
+            <h3 class="text-2xl font-bold mb-3">Masih Ragu atau Punya Pertanyaan?</h3>
+            <p class="text-secondary mb-6">Tim kami siap membantu Anda memilih paket terbaik dan menjawab semua pertanyaan Anda. <br>Jangan ragu untuk menghubungi kami!</p>
+            <a href="https://wa.me/6281234567890?text=Halo,%20saya%20tertarik%20dengan%20pelatihan%20FutureDev%20dan%20ingin%20berkonsultasi." 
+               target="_blank" 
+               class="btn btn-primary text-lg px-8 py-3 bg-green-500 hover:bg-green-600">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              Konsultasi Gratis via WhatsApp
+            </a>
+            <p class="text-xs text-muted mt-3">PS: Ganti nomor WhatsApp di kode.</p>
+          </div>
+        </section>
+
         <!-- Why FutureDev Section -->
         <section class="bg-secondary py-20">
             <div class="container">
@@ -106,10 +130,10 @@ export class LandingPage {
 
         <!-- Final CTA -->
         <section class="container text-center py-20">
-          <h2 class="text-4xl font-bold mb-4">Investasi Terbaik adalah Diri Anda Sendiri.</h2>
+          <h2 class="text-4xl font-bold mb-4">Siap Menjadi Developer Premium?</h2>
           <p class="text-secondary mb-8 max-w-2xl mx-auto">Kesempatan tidak datang dua kali. Ambil langkah pertama menuju karier impian Anda dan bergabunglah dengan komunitas developer elit.</p>
           <button class="btn btn-primary text-lg px-8 py-4" onclick="window.navigate('/login')">
-            Daftar & Klaim Bonus Pendaftaran
+            Daftar & Mulai Belajar
           </button>
         </section>
 
@@ -117,6 +141,83 @@ export class LandingPage {
         <footer class="text-center py-8 border-t border-border">
           <p class="text-secondary">&copy; 2025 FutureDev. Dibangun dengan ☕ dan AI. All rights reserved.</p>
         </footer>
+      </div>
+    `;
+  }
+
+  renderPricingPackages() {
+    const packages = [
+      {
+        level: 'Fundamental',
+        icon: '🌱',
+        price: '1.5jt - 2.5jt',
+        description: 'Untuk pemula yang ingin membangun fondasi web development yang kokoh.',
+        features: [
+          'Dasar HTML, CSS, JavaScript',
+          'Pengenalan React & Vue',
+          'Prompting AI untuk Belajar',
+          '1 Proyek Portofolio Sederhana'
+        ],
+        popular: false
+      },
+      {
+        level: 'Intermediate',
+        icon: '🚀',
+        price: '3jt - 5jt',
+        description: 'Untuk Anda yang ingin siap kerja dan menguasai teknologi modern.',
+        features: [
+          'Semua dari Fundamental',
+          'Deep Dive React & Vue',
+          'Styling dengan Tailwind & UI Library',
+          'Integrasi AI dalam Development',
+          '2 Proyek Portofolio Kompleks'
+        ],
+        popular: true
+      },
+      {
+        level: 'Advance',
+        icon: '🏆',
+        price: '6jt - 10jt',
+        description: 'Untuk menjadi top 1% developer dengan keahlian arsitektur & mobile.',
+        features: [
+          'Semua dari Intermediate',
+          'React Native untuk Mobile Dev',
+          'State Management & Optimasi',
+          'Arsitektur Skala Besar',
+          'Proyek Akhir Level Enterprise'
+        ],
+        popular: false
+      }
+    ];
+
+    return `
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        ${packages.map(pkg => `
+          <div class="pricing-card card ${pkg.popular ? 'popular' : ''}">
+            ${pkg.popular ? '<div class="popular-badge">Paling Populer</div>' : ''}
+            <div class="text-center mb-6">
+              <span class="text-4xl block mb-3">${pkg.icon}</span>
+              <h3 class="text-2xl font-bold">${pkg.level}</h3>
+              <p class="text-secondary">${pkg.description}</p>
+            </div>
+            <div class="mb-6">
+              <p class="text-4xl font-bold text-center text-primary mb-2">
+                <span class="text-lg text-secondary align-top">Rp</span> ${pkg.price}
+              </p>
+            </div>
+            <ul class="space-y-3 mb-8">
+              ${pkg.features.map(feature => `
+                <li class="flex items-center gap-3">
+                  <span class="text-primary">✓</span>
+                  <span class="text-secondary">${feature}</span>
+                </li>
+              `).join('')}
+            </ul>
+            <button class="btn ${pkg.popular ? 'btn-primary' : 'btn-secondary'} w-full" onclick="window.navigate('/login')">
+              Pilih Paket Ini
+            </button>
+          </div>
+        `).join('')}
       </div>
     `;
   }
